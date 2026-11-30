@@ -46,34 +46,34 @@
     {
       "day": 2,
       "status": "shipped",
-      "area": "Stellar Raven and Stellar Light",
-      "finding": "Raven answers from the Stellar docs and its pinned skills. We ranked every soroban-sdk API by how many non-fork Soroban repos call it, then checked the docs and the pinned skills. 3,193 repos call an API the SDK has deprecated (not counting the very common publish), including 573 of the 837 active repos. The biggest gaps are register_contract (2,477 repos) and register_stellar_asset_contract (651 repos), which neither the docs nor the skills mention, and 7 docs pages that still call the deprecated events publish. A compiler build against soroban-sdk 30.0.0 confirms the deprecations. For Stellar Light, we checked 597 active repos. It holds 287 and misses 310. Its repo list comes from Electric Capital's taxonomy, and 102 of the missing repos are already in that list but were not ingested since the last run on Aug 14. 69 more are in neither.",
-      "shipped": "A draft PR to Raven that turns our SDK feed into findings in Raven's own format, with four records and probes that report when the docs change. A feed of active repos Stellar Light does not index, with a ready-to-submit Electric Capital taxonomy migration for the ones missing from the taxonomy Stellar Light is built from.",
+      "area": "Soroban security with the Stellar Security Portal data",
+      "finding": "An audit happens once and your next commit never gets one. We turned audit findings from the Stellar Security Portal, which is supported by the Stellar Public Goods Award, into attack probes that run on compiled contracts inside the Soroban test environment. Across 11,340 contracts that public repos point at, 391 accepted a write for an address with no proof of who was calling. 123 distinct programs among them never call an authorisation function at all, 144 public repos point at them, and nearly all are on testnet. Limits we measured: the probes can run about 35% of the functions in 280 audited contracts, and they detect none of the 8 audited findings whose functions we could name, because only 1 of those 8 functions could be run. The wrong principal probe is proven on a control that reproduces audit finding 305 and is not yet seen on a real audited contract.",
+      "shipped": "A GitHub Action, one step after stellar contract build, that attacks the compiled contract with probes built from the portal's audit findings. It prints the calls that prove a flag, decompiles the flagged function with Inferara's soroban-ret, and links to Inferara Dev Tools. Probes are declared in a YAML catalog and a CI gate checks every enabled probe against a vulnerable and a fixed control. A pull request to the portal lets Dev Tools open a WASM from a link.",
       "links": [
         {
-          "label": "Raven PR: findings from SDK usage",
-          "url": "https://github.com/stellar-experimental/stellar-raven/pull/575"
+          "label": "soroban-audit-probes, the GitHub Action",
+          "url": "https://github.com/devodii/soroban-audit-probes"
         },
         {
-          "label": "SDK usage feed (JSON)",
-          "url": "data/raven-feed-soroban-sdk.json"
+          "label": "Demo repo, a vault that passes and a pull request that fails",
+          "url": "https://github.com/devodii/soroban-probes-demo"
         },
         {
-          "label": "Stellar Light coverage feed (JSON)",
-          "url": "data/scout-feed.json"
+          "label": "The failing check on that pull request",
+          "url": "https://github.com/devodii/soroban-probes-demo/actions/runs/46502630794"
         },
         {
-          "label": "Stellar Light issue: active repos not indexed",
-          "url": "https://github.com/Stellar-Light/stellarlight/issues/2027"
+          "label": "Portal PR: Dev Tools opens a WASM from a link",
+          "url": "https://github.com/Inferara/soroban-security-portal/pull/287"
         },
         {
-          "label": "Electric Capital PR: add 69 active Soroban repos to the Stellar taxonomy",
-          "url": "https://github.com/electric-capital/open-dev-data/pull/3199"
+          "label": "Probe catalog",
+          "url": "https://github.com/devodii/soroban-audit-probes/blob/main/catalog/probes.yaml"
         }
       ],
       "discoveryTweet": null,
       "fixTweet": null,
-      "post": "Day 2 of State of Soroban is about Stellar Raven and Stellar Light, two tools that agents and builders use to find answers about Stellar.\n\nI ranked every API in the Soroban SDK by how many real repos call it, then checked what the docs and Raven's pinned skills say about each one.\n\n3,193 non-fork Soroban repos still call an API the SDK has deprecated, not counting the very common publish. That includes 573 of the 837 repos that were actively developed in the last 90 days. Two of them, register_contract and register_stellar_asset_contract, are called by 2,477 and 651 repos, and neither the docs nor Raven's skills mention them. A real compile against soroban-sdk 30.0.0 confirms both are deprecated.\n\nI opened a draft PR to Raven that turns this data into findings in its own format, with probes that flag when the docs change.\n\nThen I checked 597 active repos against Stellar Light. It holds 287 of them and misses 310. Its repo list comes from Electric Capital's taxonomy, and 102 of the missing repos are already in that list but were never ingested, because the last ingest ran on Aug 14. Another 69 are in neither, so I opened a PR to Electric Capital adding them, which also counts them in their developer report.\n\nRaven PR https://github.com/stellar-experimental/stellar-raven/pull/575\nElectric Capital PR https://github.com/electric-capital/open-dev-data/pull/3199\n\nThese are repo counts, not independent projects."
+      "post": "Day 2 of State of Soroban, and it is about security. @BuildOnStellar\n\nAn audit happens once. Your next commit never gets one.\n\nThe Stellar Security Portal, built by [maintainer 1] and [maintainer 2] and supported by the Stellar Public Goods Award, holds 944 real audit findings. I turned them into a GitHub Action. Add one step after stellar contract build and it attacks your compiled contract inside the Soroban test environment, then shows the exact calls that prove it, the flagged function decompiled by Inferara's soroban-ret, and a link into their Dev Tools.\n\nTo see what it finds, I ran it on 11,340 live Soroban contracts from public repos. 391 accepted a write for an address with no proof of who was calling. 123 distinct programs among them never call an authorisation function at all, and 144 public repos point at them, nearly all on testnet.\n\nIt only runs about a third of a contract today, so every flag is a lead for a human to check and a clean run never means a contract is safe. It also reproduces audit finding 305, a critical unauthorized upgrade, on a test contract, but I have not yet seen it on a real audited one.\n\nhttps://github.com/devodii/soroban-audit-probes"
     }
   ],
   "data": [
