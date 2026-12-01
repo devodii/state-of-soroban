@@ -1,0 +1,26 @@
+group,metric,value,note
+reach,Soroban repos in the index,9210,repos where is_soroban
+reach,Repos that link to stellar.expert anywhere,4014,"44% of Soroban repos, 29,220 links"
+reach,Where the links are,"READMEs and docs 27,703 links in 3,886 repos; issues and PRs 1,346 in 302 repos; source code 171 in 69 repos",
+reach,Repos using api.stellar.expert,60,"170 links, so the API is rare next to links"
+network,Explorer links by network,"testnet 24,785 | public 2,297 | futurenet 16 | mainnet 16","91% of links that name a network are testnet; 3,480 repos link testnet vs 427 public"
+network,Links using an invalid network word (mainnet),16 links in 8 repos,"the explorer path uses public, not mainnet"
+link kind,Transaction links,"16,735 links in 2,000 repos",most look like pasted stellar-cli output
+link kind,Contract links,"7,598 links in 2,591 repos","2,361 repos link a contract by its 56 character ID"
+link kind,Account links,"2,366 links in 381 repos",
+link kind,"Asset, pool and ledger links",asset 86 | liquidity-pool 27 | ledger 10,
+link kind,Contract validation page links,14 links in 13 repos,the verified source feature is almost never linked
+contracts,Distinct contract IDs linked from READMEs and issues,"testnet 3,938 | public 310",
+contracts,Contract IDs linked by 2+ repos,311,
+verification,Repos using soroban-build-workflow,176,"of 9,210"
+verification,Contract-linking repos that use the build workflow,"63 of 2,361","2.7%; using the workflow is not the same as being verified, the explorer API was not checked"
+verification,Repos with source_repo build metadata,77,
+registry,Mainnet contract IDs referenced by repos,"2,284 across 1,556 repos","5,068 references"
+registry,Testnet contract IDs referenced by repos,"9,411 across 4,467 repos","29,326 references"
+registry,Mainnet IDs referenced by 2+ repos,332,70 are referenced by 5+ repos; the most shared one by 136 repos
+registry,Mainnet IDs with a build-workflow repo,"161 of 2,284",7%
+registry,Where mainnet references live,"docs 2,743 | js/ts 1,297 | other 529 | config 262 | rust 237","54% in docs, 26% hardcoded in frontends"
+issues,Issues and PRs that mention stellar.expert,"1,331 in 451 repos","523 issues, 808 pull requests"
+issues,PR bodies that use an explorer link as proof of a deploy,716,
+issues,Issues and PRs about errors | auth | ttl or archive | events,709 | 386 | 411 | 358,"keyword counts, overlapping, so read as rough"
+code,Source files that build explorer links,171 links in 69 repos,hand built URLs in Rust and TypeScript
