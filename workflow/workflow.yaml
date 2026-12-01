@@ -171,6 +171,15 @@ sdk:
   min_repos: 25
   ambiguous_share: 0.2
 
+registry:
+  out_dir: out/registry
+  top_repos: 5
+  suffixes:
+    docs: [.md, .mdx, .txt, .rst]
+    frontend: [.ts, .tsx, .js, .jsx, .mjs, .vue, .svelte, .html]
+    rust: [.rs]
+    config: [.json, .toml, .yaml, .yml, .env]
+
 scout:
   base_url: https://stellarlight.xyz
   feed_path: docs/data/scout-feed.json
@@ -212,5 +221,6 @@ stages:
   - {id: tools, uses: tools.resolve, needs: [history]}
   - {id: sdk, uses: sdk.coverage, needs: [history]}
   - {id: scout, uses: scout.coverage, needs: [history]}
+  - {id: registry, uses: registry.contracts, needs: [harvest]}
   - {id: analysis_dispatch, uses: analysis.dispatch, needs: [evidence]}
   - {id: analysis_harvest, uses: analysis.harvest, needs: [analysis_dispatch]}

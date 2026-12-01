@@ -153,6 +153,12 @@ class Sdk(BaseModel):
     max_docs_urls: int = 5
 
 
+class Registry(BaseModel):
+    out_dir: str
+    top_repos: int = 5
+    suffixes: dict[str, list[str]]
+
+
 class Scout(BaseModel):
     base_url: str
     feed_path: str
@@ -221,6 +227,7 @@ class Workflow(BaseModel):
     tools: Tools = Field(default_factory=Tools)
     sdk: Sdk
     scout: Scout
+    registry: Registry
     readiness: Readiness = Field(default_factory=Readiness)
     stages: list[Stage]
     root: Path = Path(".")
