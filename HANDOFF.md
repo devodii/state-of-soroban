@@ -27,6 +27,7 @@ A stage that finds recurring problems by itself and keeps counting, so nobody ha
 1. Make discovery recall provable: build more independent channels (forks, contributors, build-workflow users, crates.io owners) until the recall signal reaches 99 percent.
 2. Friction Ledger as above, then re-add a presentation layer only once it has results.
 3. Never read a repo twice and keep every stage resumable.
+4. Days 3 to 6 of the 21 day quest are planned in `docs/roadmap.md` (the stellar-expert-xray extension and the contract registry the `registry` stage builds). Read it before choosing what to build next.
 
 ## Lessons
 
