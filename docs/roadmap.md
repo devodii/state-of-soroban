@@ -4,6 +4,18 @@ The goal is one product that makes the Stellar Expert explorer something people 
 
 Everything in the plan reads the same static registry, so each day compounds on the one before.
 
+## Status (2026-12-01)
+
+Day 3 is built and released.
+
+- Repo: https://github.com/devodii/stellar-expert-xray (public, CI green: lint, typecheck, tests, extension build, Storybook build).
+- Release: v0.1.0, an attested zip you load unpacked. The downloaded zip was tested in Chrome against the live explorer.
+- Registry: https://devodii.github.io/stellar-expert-xray/registry/ (128 shards, snapshot of 14,209 contracts from 6,153 repos).
+- What it does today: a chip with the repo count beside every contract with references, a hover popover, a card at the top of contract pages, and function calls formatted as an indented tree with a raw switch. Works on contract, transaction and account pages, testnet and mainnet, light and dark, and follows in-app navigation without a reload.
+- Every choice, and every bug found on the live site, is logged in the repo's `decisions.md`.
+
+Next: Day 4 (the pull request check), Day 5 (the same overlay on github.com), Day 6 (the open dataset and the handover note). Open before then: refreshing the registry without the local database, and widening coverage by scouting contract IDs the index has not seen.
+
 ## Why this, from our data
 
 - 4,014 of 9,210 Soroban repos link to stellar.expert (29,220 links), so it is where developers already are.
